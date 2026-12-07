@@ -1,17 +1,4 @@
-#!/bin/bash
-
-set -e
-
 cd ~
-
-# Проверка, что лабораторная еще не создана
-if [ -e lab0 ]; then
-    echo "Каталог lab0 уже существует"
-    exit 1
-fi
-
-# 1. Создание каталогов и файлов
-
 mkdir lab0
 cd lab0
 
@@ -69,8 +56,6 @@ echo "Лёва проверяет форму новых поваров
 Последним кухню закрывает су-шеф" > claude_monet/locker_room/leva_note
 
 
-# 2. Установка прав доступа
-
 chmod 755 claude_monet
 chmod u=rwx,g=rx,o= claude_monet/kitchen
 chmod 750 claude_monet/kitchen/hot_station
@@ -91,12 +76,7 @@ chmod 750 claude_monet/locker_room
 chmod u=rw,g=r,o= claude_monet/locker_room/max_note
 chmod 644 claude_monet/locker_room/leva_note
 
-git status
-git add .
-git commit -m "Create files and set permissions"
 
-
-# 3. Копирование, перемещение и создание ссылок
 
 cp claude_monet/locker_room/max_note claude_monet/office/max_report
 
@@ -114,36 +94,21 @@ cat claude_monet/hall/waiter_plan >> claude_monet/office/vika_summary
 
 mv claude_monet/locker_room/max_note claude_monet/kitchen/max_final_note
 
-git status
-git add .
-git commit -m "Copy files and create links"
 
-
-# 4. Поиск, фильтрация и обработка данных
-
-echo "Задание 4.1"
 ls -lR | grep '^-' | sort -k5,5nr | head -n 5
 
-echo "Задание 4.2"
 grep -rhiE 'баринов|макс' claude_monet | grep -vi 'порц' | sort | head -n 6
 
-echo "Задание 4.3"
 grep -ilE 'кост|наст' claude_monet/bar/* claude_monet/hall/bar_backup/* | wc -l
 
-echo "Задание 4.4"
 (head -q -n 1 claude_monet/kitchen/hot_station/*_task; tail -q -n 1 claude_monet/kitchen/hot_station/*_task) | grep -iE 'сеня|федя|продукт' | sort -r
 
-echo "Задание 4.5"
 cat claude_monet/kitchen/cook_tasks | grep -vE 'Сеня|Федя' | sort -r | head -n 4 | wc -w
 
-echo "Задание 4.6"
 ls -liR | grep -E '^ *[0-9]+ +-......... +2 ' | sort -n
 
-echo "Задание 4.7"
 ls -lR | grep '^l' | grep -vE ' [^ ]*final[^ ]* -> ' | sort -k9,9
 
-
-# 5. Удаление файлов, ссылок и каталогов
 
 rm claude_monet/office/max_report
 
@@ -160,12 +125,3 @@ rmdir claude_monet/locker_room
 rm claude_monet/kitchen/max_final_note
 
 rm -r claude_monet/hall/bar_backup
-
-git status
-git add .
-git commit -m "Remove files and links"
-
-git log --oneline
-git status
-
-echo "Лабораторная работа выполнена"
